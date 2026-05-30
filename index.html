@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reality Romania — Platformă Informativă</title>
+    <style>
+        :root {
+            --bg-main: #0b0b0f;
+            --bg-card: #121218;
+            --bg-nav: #161622;
+            --primary-color: #ff2e2e;
+            --primary-glow: rgba(255, 46, 46, 0.35);
+            --text-main: #f8f9fa;
+            --text-darker: #9da0b0;
+            --border-color: #222232;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 60px;
+        }
+
+        /* Animații de Încărcare */
+        @keyframes v-slide {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes neon-pulse {
+            0%, 100% { text-shadow: 0 0 10px var(--primary-glow); }
+            50% { text-shadow: 0 0 22px rgba(255, 46, 46, 0.7), 0 0 30px rgba(255, 46, 46, 0.3); }
+        }
+
+        /* Bara Superioră de Navigare (Actualizată doar cu Discord) */
+        .navbar {
+            background-color: var(--bg-nav);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .logo {
+            font-weight: 900;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .navbar .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-darker);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* Container Principal */
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            animation: v-slide 0.8s cubic-bezier(0.1, 1, 0.1, 1) forwards;
+        }
+
+        /* Banner Antet */
+        .server-banner {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px 0;
+        }
+
+        .server-banner h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: neon-pulse 3.5s infinite ease-in-out;
+            color: #fff;
+        }
+
+        .server-banner p {
+            color: var(--text-darker);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Notificare Importantă */
+        .alert-box {
+            background: linear-gradient(90deg, rgba(255,46,46,0.12) 0%, rgba(18,18,24,1) 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 45px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .alert-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* Index / Indexare Scroll */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.7s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Secțiuni Module / Capitole */
+        .laws-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .laws-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .laws-card h2 {
+            font-size: 1.6rem;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* Reguli Individuale */
+        .law-block {
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left: 3px solid #2e2e3e;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .law-block:hover {
+            background-color: rgba(255, 46, 46, 0.02);
+            border-left-color: var(--primary-color);
+            padding-left: 25px;
+        }
+
+        .law-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .law-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .law-text {
+            color: var(--text-darker);
+            font-size: 1rem;
+        }
+
+        .law-text em {
+            color: #ccc;
+            font-style: normal;
+            background-color: rgba(255,255,255,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Subsol Website */
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: #525566;
+            font-size: 0.95rem;
+        }
+
+        footer strong {
+            color: #8c90a6;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Reality <span>Romania</span></div>
+        <ul class="nav-links">
+            <li><a href="https://discord.gg/realityro" target="_blank">Discord</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        <header class="server-banner">
+            <h1>Reality Romania</h1>
+            <p>Codul de Conduită & Ghidul Utilizatorului</p>
+        </header>
+
+        <div class="alert-box">
+            <h3>Dispoziții Administrative Generale</h3>
+            <p>Măsurile restrictive luate de personalul administrativ condus de <strong>Stefanel</strong> au rolul de a conserva stabilitatea comunității. Încălcările de norme atrag avertismente punitive (sistem de maximum 3 puncte de penalizare, al 4-lea determinând suspendarea automată a accesului). Abaterile deliberate majore pot fi pedepsite direct cu suspendare permanentă.</p>
+        </div>
+
+        <div class="laws-card scroll-reveal">
+            <h2>Secțiunea I — Concepte Fundamentale de Interacțiune</h2>
+
+            <div class="law-block">
+                <span class="law-title">1. Mediul Virtual Activ (IC - In Character)</span>
+                <p class="law-text">Definește transpunerea totală în existența virtuală a cetățeanului tău. Orice dialog, decizie sau cunoștință trebuie generate exclusiv din experiențele acumulate direct pe server. Este interzis să folosești terminologii tehnice exterioare lumii de joc.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">2. Planul Real Al Jucătorului (OOC - Out of Character)</span>
+                <p class="law-text">Include toate aspectele ce țin de persoana fizică din spatele ecranului. Interacțiunile de acest tip se vor purta obligatoriu pe rețelele externe autorizate ori prin utilizarea funcțiilor de chat dedicate de pe server, fără a deranja acțiunea din joc.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">3. Alterarea Canalelelor de Text (Mixing)</span>
+                <p class="law-text">Reprezintă greșeala sau intenția de a externaliza probleme din realitate în interiorul simulării de joc sau invers. <em>Exemplu interzis:</em> Să ceri reparații pentru mașină pe chat-ul vocal motivând că „ți s-a blocat un buton la tastatură”.</p>
+            </div>
+        </div>
+
+        <div class="laws-card scroll-reveal">
+            <h2>Secțiunea II — Conduita Înaltă în Simulare (Anti-Abuz)</h2>
+
+            <div class="law-block">
+                <span class="law-title">4. Extragerea de Data Externe (Metagaming - MG)</span>
+                <p class="law-text">Folosirea în avantajul propriu a datelor preluate din surse la care caracterul tău nu are acces legal în joc (fluxuri video live, mesaje Discord, coordonate transmise privat). <em>Exemplu eliminat:</em> Să citești locația unei tranzacții pe rețele sociale și să organizezi o ambuscadă fără investigație prealabilă în joc.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">5. Forțarea Realismului (Powergaming - PG)</span>
+                <p class="law-text">Executarea unor acțiuni contrare legilor fizicii sau anularea dreptului de reacție al partenerilor de scenă. În această categorie intră nerespectarea rănilor grave sau manipularea fizică fictivă a unor structuri de greutate extremă.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">6. Ignorarea Instinctului de Conservare (No-Fear)</span>
+                <p class="law-text">Refuzul de a simula frica firească atunci când integritatea corporală a personajului este amenințată direct de o forță superioară înarmată. Obligația de bază este de a coopera și de a prioritiza viața.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">7. Agresiunea Nejustificată (RDM - Random Deathmatch)</span>
+                <p class="law-text">Inițierea unui conflict fizic de amploare sau deschiderea focului asupra unui alt cetățean fără să existe un istoric conflictual dezvoltat anterior pe cale narativă. Violența fără fundament este interzisă.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">8. Răzbunarea Post-Deces (Revenge Killing - RK)</span>
+                <p class="law-text">În momentul în care personajul este resuscitat la unitatea medicală, acesta suferă o amnezie completă cu privire la ultimele evenimente violente. Reîntoarcerea la coordonatele disputei pentru represalii este sever sancționată.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">9. Sustragerea Forțată din Scenă (Combat Logging)</span>
+                <p class="law-text">Deconectarea voluntară de pe server prin orice metodă tehnică în timpul unei interacțiuni ostile (urmăriri, rețineri de către autorități, jafuri) cu unicul scop de a asigura salvarea inventarului.</p>
+            </div>
+        </div>
+
+        <div class="laws-card scroll-reveal">
+            <h2>Secțiunea III — Reglementări Teritoriale și Activități Ilegale</h2>
+
+            <div class="law-block">
+                <span class="law-title">10. Protecția Activităților Lucrative Legale</span>
+                <p class="law-text">Cetățenii care prestează munci autorizate de stat (folosind uniformele specifice și vehiculele logistice de serviciu) beneficiază de imunitate totală împotriva jafurilor sau răpirilor pe durata programului lor de muncă.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">11. Regimul Jafurilor de Bunuri (Limite Financiare)</span>
+                <p class="law-text">Activitățile de spoliere a bunurilor personale sunt permise strict în intervalul orar <strong>20:00 - 08:00</strong>. Orice înșelăciune de tip fraudă economică (Scam) nu poate depăși pragul maxim de <strong>2.500$</strong> în bunuri convertibile.</p>
+            </div>
+
+            <div class="law-block">
+                <span class="law-title">12. Teritoriul Special (Cayo Perico)</span>
+                <p class="law-text">Insula exotică este accesibilă exclusiv jucătorilor experimentați care au acumulat minimum <strong> de 2 ore </strong> de activitate pe caracterul curent. Pe acest teritoriu, regulile de limitare temporală a atacurilor sunt eliminate.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 <strong>Reality Romania</strong>. Proiect implementat de <strong>Stefanel</strong>. Document securizat împotriva replicării neautorizate.</p>
+        </footer>
+    </div>
+
+    <script>
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+
+        const handleScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const triggerPoint = window.innerHeight - 120;
+
+                if (elementTop < triggerPoint) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+    </script>
+</body>
+</html>
